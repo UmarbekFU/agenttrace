@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTrace — Compare Traces</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="logo">⬡ AgentTrace</span>
+  <span class="tagline">Trace Comparison</span>
+  <span class="status-dot" id="status-dot"></span>
+</nav>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="index.html">← All Traces</a>
+    &nbsp;/&nbsp; Compare
+  </div>
+
+  <!-- Side-by-side trace headers -->
+  <div class="compare-header-bar" id="compare-headers">
+    <div class="compare-header-card"><div class="spinner"></div></div>
+    <div class="compare-header-card"><div class="spinner"></div></div>
+  </div>
+
+  <!-- Diff summary row -->
+  <div class="diff-summary" id="diff-summary"></div>
+
+  <!-- Side-by-side timelines -->
+  <div id="compare-content" class="compare-grid">
+    <div class="timeline-panel">
+      <div class="timeline-ruler" id="timeline-ruler-a"></div>
+      <div class="timeline-rows"  id="timeline-rows-a"></div>
+    </div>
+    <div class="timeline-panel">
+      <div class="timeline-ruler" id="timeline-ruler-b"></div>
+      <div class="timeline-rows"  id="timeline-rows-b"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  initComparePage();
+</script>
+</body>
+</html>
