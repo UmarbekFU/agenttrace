@@ -1,11 +1,11 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, Any
 
 
 class SpanEventIn(BaseModel):
     name: str
     timestamp: float
-    attributes: dict[str, Any] = {}
+    attributes: dict[str, Any] = Field(default_factory=dict)
 
 
 class SpanIn(BaseModel):
@@ -17,8 +17,8 @@ class SpanIn(BaseModel):
     start_time: float
     end_time: Optional[float] = None
     status: str = "unset"
-    attributes: dict[str, Any] = {}
-    events: list[SpanEventIn] = []
+    attributes: dict[str, Any] = Field(default_factory=dict)
+    events: list[SpanEventIn] = Field(default_factory=list)
 
 
 class TraceIn(BaseModel):

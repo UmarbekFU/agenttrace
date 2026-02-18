@@ -1,3 +1,4 @@
+import sys
 import threading
 from queue import Queue, Empty
 from typing import TYPE_CHECKING
@@ -37,7 +38,9 @@ class HttpExporter:
 
     def flush(self, timeout: float = 5.0) -> None:
         """Block until queue is empty or timeout expires. Useful at process exit."""
-        self._queue.join()
+        t = threading.Thread(target=self._queue.join, daemon=True)
+        t.start()
+        t.join(timeout=timeout)
 
     def _drain(self) -> None:
         while True:
@@ -50,7 +53,10 @@ class HttpExporter:
                     httpx.post(f"{self.backend_url}/spans", json=payload, timeout=2.0)
                 elif kind == "trace":
                     httpx.post(f"{self.backend_url}/traces", json=payload, timeout=2.0)
-            except Exception:
-                pass  # Never propagate — observability must not crash agent code
+            except Exception as exc:
+                print(
+                    f"[agenttrace] export {kind} failed: {type(exc).__name__}: {exc}",
+                    file=sys.stderr,
+                )
             finally:
                 self._queue.task_done()

@@ -27,30 +27,81 @@
     <div class="spinner"></div>
   </div>
 
-  <!-- Timeline + detail panel -->
-  <div class="timeline-wrapper">
+  <!-- Token & cost summary bar (hidden until LLM spans present) -->
+  <div class="summary-bar" id="summary-bar" style="display:none">
+    <div class="summary-item">
+      <div class="summary-label">Tokens In</div>
+      <div class="summary-value" id="sum-tokens-in">—</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Tokens Out</div>
+      <div class="summary-value" id="sum-tokens-out">—</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Est. Cost</div>
+      <div class="summary-value" id="sum-cost">—</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">LLM Calls</div>
+      <div class="summary-value" id="sum-llm-count">—</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Agents</div>
+      <div class="summary-value" id="sum-agents">—</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">Tools</div>
+      <div class="summary-value" id="sum-tools">—</div>
+    </div>
+  </div>
 
-    <!-- Left: Gantt timeline -->
-    <div class="timeline-panel">
-      <div class="timeline-ruler" id="timeline-ruler"></div>
-      <div class="timeline-rows" id="timeline-rows"></div>
-      <div class="legend">
-        <div class="legend-item"><div class="legend-dot" style="background:var(--agent)"></div> Agent</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--tool)"></div> Tool</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--llm)"></div> LLM</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--internal)"></div> Internal</div>
-        <div class="legend-item"><div class="legend-dot" style="background:var(--error)"></div> Error</div>
+  <!-- Tab navigation -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="timeline">Timeline</button>
+    <button class="tab-btn" data-tab="graph">Agent Graph</button>
+  </div>
+
+  <!-- Tab: Timeline -->
+  <div id="tab-timeline" class="tab-content">
+    <div class="timeline-wrapper">
+
+      <!-- Left: Gantt timeline -->
+      <div class="timeline-panel">
+        <div class="timeline-ruler" id="timeline-ruler"></div>
+        <div class="timeline-rows" id="timeline-rows"></div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--agent)"></div> Agent</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--tool)"></div> Tool</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--llm)"></div> LLM</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--internal)"></div> Internal</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--error)"></div> Error</div>
+        </div>
+      </div>
+
+      <!-- Right: Span detail -->
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-empty">
+          <div class="icon">↖</div>
+          <span>Click a span to inspect it</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tab: Agent Graph -->
+  <div id="tab-graph" class="tab-content" style="display:none">
+    <div class="graph-outer">
+      <div class="graph-panel">
+        <svg id="agent-graph" width="100%" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="detail-panel" id="graph-detail-panel">
+        <div class="detail-empty">
+          <div class="icon">↖</div>
+          <span>Click a node to inspect it</span>
+        </div>
       </div>
     </div>
-
-    <!-- Right: Span detail -->
-    <div class="detail-panel" id="detail-panel">
-      <div class="detail-empty">
-        <div class="icon">↖</div>
-        <span>Click a span to inspect it</span>
-      </div>
-    </div>
-
   </div>
 
 </div>

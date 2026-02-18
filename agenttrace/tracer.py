@@ -1,7 +1,9 @@
 import uuid
 import time
+import functools
+import asyncio
 from contextlib import contextmanager
-from typing import Optional
+from typing import Optional, Callable, Any
 
 from .span import Span
 from .context import (
@@ -88,6 +90,54 @@ class AgentTracer:
     def flush(self, timeout: float = 5.0) -> None:
         """Wait for all queued exports to complete. Call before process exit."""
         self.exporter.flush(timeout)
+
+    def _make_decorator(self, name: str, kind: str, attrs: dict) -> Callable:
+        """Internal factory used by agent(), tool(), llm()."""
+        def decorator(fn: Callable) -> Callable:
+            if asyncio.iscoroutinefunction(fn):
+                @functools.wraps(fn)
+                async def async_wrapper(*args: Any, **kwargs: Any) -> Any:
+                    with self.start_span(name, kind=kind) as span:
+                        for k, v in attrs.items():
+                            span.set_attribute(k, v)
+                        return await fn(*args, **kwargs)
+                return async_wrapper
+            else:
+                @functools.wraps(fn)
+                def sync_wrapper(*args: Any, **kwargs: Any) -> Any:
+                    with self.start_span(name, kind=kind) as span:
+                        for k, v in attrs.items():
+                            span.set_attribute(k, v)
+                        return fn(*args, **kwargs)
+                return sync_wrapper
+        return decorator
+
+    def agent(self, name: str, **attrs: Any) -> Callable:
+        """
+        Decorator that wraps a function as an agent span.
+
+        @tracer.agent("researcher", model="gpt-4o")
+        def researcher_fn(query: str) -> str: ...
+        """
+        return self._make_decorator(name, "agent", attrs)
+
+    def tool(self, name: str, **attrs: Any) -> Callable:
+        """
+        Decorator that wraps a function as a tool span.
+
+        @tracer.tool("web_search")
+        async def search(query: str) -> dict: ...
+        """
+        return self._make_decorator(name, "tool", attrs)
+
+    def llm(self, name: str, **attrs: Any) -> Callable:
+        """
+        Decorator that wraps a function as an LLM call span.
+
+        @tracer.llm("gpt-4o", model="gpt-4o")
+        def call_llm(prompt: str) -> str: ...
+        """
+        return self._make_decorator(name, "llm", attrs)
 
 
 # Module-level singleton

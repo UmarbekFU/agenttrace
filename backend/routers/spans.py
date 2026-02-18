@@ -30,15 +30,19 @@ def ingest_span(span: SpanIn):
                 json.dumps([e.model_dump() for e in span.events]),
             ),
         )
-        # Update trace end_time to the latest span end_time seen
+        # Update trace end_time to the latest span end_time seen.
+        # CASE avoids the MAX(COALESCE(...,0), ?) edge case when end_time is NULL.
         if span.end_time:
             conn.execute(
                 """
                 UPDATE traces
-                SET end_time = MAX(COALESCE(end_time, 0), ?)
+                SET end_time = CASE
+                    WHEN end_time IS NULL OR ? > end_time THEN ?
+                    ELSE end_time
+                END
                 WHERE trace_id = ?
                 """,
-                (span.end_time, span.trace_id),
+                (span.end_time, span.end_time, span.trace_id),
             )
     return {"ok": True}
 
