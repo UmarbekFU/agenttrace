@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTrace — Trace Detail</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="logo">⬡ AgentTrace</span>
+  <span class="tagline">Observability for Multi-Agent Systems</span>
+  <span class="status-dot" id="status-dot"></span>
+</nav>
+
+<div class="container">
+
+  <div class="breadcrumb">
+    <a href="index.html">← All Traces</a>
+    &nbsp;/&nbsp;
+    <span id="breadcrumb-name">Loading…</span>
+  </div>
+
+  <!-- Trace summary header -->
+  <div class="trace-header" id="trace-header">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Timeline + detail panel -->
+  <div class="timeline-wrapper">
+
+    <!-- Left: Gantt timeline -->
+    <div class="timeline-panel">
+      <div class="timeline-ruler" id="timeline-ruler"></div>
+      <div class="timeline-rows" id="timeline-rows"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--agent)"></div> Agent</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--tool)"></div> Tool</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--llm)"></div> LLM</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--internal)"></div> Internal</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--error)"></div> Error</div>
+      </div>
+    </div>
+
+    <!-- Right: Span detail -->
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-empty">
+        <div class="icon">↖</div>
+        <span>Click a span to inspect it</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  initTracePage();
+</script>
+</body>
+</html>

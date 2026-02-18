@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTrace — Observability for Multi-Agent Systems</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <span class="logo">⬡ AgentTrace</span>
+  <span class="tagline">Observability for Multi-Agent Systems</span>
+  <span class="status-dot" id="status-dot" title="Backend connection"></span>
+</nav>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="label">Total Traces</div>
+      <div class="value" id="stat-total">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Running</div>
+      <div class="value" id="stat-running" style="color:var(--running)">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Errors</div>
+      <div class="value" id="stat-errors" style="color:var(--error)">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Avg Duration</div>
+      <div class="value" id="stat-avg">—</div>
+    </div>
+  </div>
+
+  <!-- Trace list -->
+  <div class="section-header">
+    <h2>Recent Traces</h2>
+    <span class="refresh-hint" id="refresh-hint">Refreshing every 3s</span>
+  </div>
+
+  <div class="trace-list" id="trace-list">
+    <div class="empty-state">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  initIndexPage();
+</script>
+</body>
+</html>
